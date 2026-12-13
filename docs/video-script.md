@@ -92,4 +92,4 @@ Handrail. One memory for every coding agent. Decide once, and every agent follow
 - Record scenes 4 to 6 live from the real repo; do not stage output. The git log already contains the Claude and Codex commits from the first demo.
 - Hide the API key: run `export MEKO_API_KEY=$(cat ../.meko_key)` off camera.
 - Do not show the Meko account page or datapack list (they show the account email).
-- Narration is about 560 words, roughly 4 minutes at a calm pace.
+- Narration is about 360 words, roughly 2.5 to 3 minutes spoken. The rest of the 4:30 is live screen time (agent runs, test output, review report).
