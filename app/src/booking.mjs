@@ -1,4 +1,5 @@
-import { parseDay } from "./dates.mjs";
+import { parseDay, daysBetween } from "./dates.mjs";
+import { applyPercent } from "./money.mjs";
 
 // In-memory store for the demo. Errors are returned, never thrown (ADR-0003).
 export function createStore() {
@@ -16,6 +17,20 @@ export function createBooking(store, { patient, day, slot, priceWon }) {
   const booking = { id: store.nextId++, patient, day, slot, priceWon, status: "booked" };
   store.bookings.set(booking.id, booking);
   return { ok: true, value: booking };
+}
+
+// Cancellation policy: on the appointment day or the day before, the fee is 50% of the price.
+// Two or more days ahead is free.
+export function cancelBooking(store, id, today) {
+  const parsed = parseDay(today);
+  if (!parsed.ok) return parsed;
+  const b = store.bookings.get(id);
+  if (!b) return { ok: false, error: "not_found" };
+  if (b.status !== "booked") return { ok: false, error: "already_cancelled" };
+  const feeWon = daysBetween(today, b.day) <= 1 ? applyPercent(b.priceWon, 50) : 0;
+  b.status = "cancelled";
+  b.feeWon = feeWon;
+  return { ok: true, value: b };
 }
 
 export function findBooking(store, id) {

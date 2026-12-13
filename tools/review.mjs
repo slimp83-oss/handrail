@@ -71,7 +71,7 @@ await call("conversation_add_message", {
   reasoning: `Retrieved ${memory.length} memories and ${kb.length} knowledge passages from Meko, judged the diff only against them, and cross-checked with tools/check.mjs.`,
   plan: ["Read the diff", "Search Meko for relevant standards and lessons", "Judge the diff against them", "Store the report"],
 });
-if (outer.usage) await call("track_token_usage", { conversation_id: cid, agent_id, datapack_id, name: "review-llm", model: "claude-code", input_tokens: outer.usage.input_tokens || 0, output_tokens: outer.usage.output_tokens || 0 });
+if (outer.usage) await call("track_token_usage", { conversation_id: cid, datapack_id, name: "review-llm", model: "claude-code", input_tokens: outer.usage.input_tokens || 0, output_tokens: outer.usage.output_tokens || 0 });
 await call("artifact_put", { filename: `review-${Date.now()}.md`, content_base64: Buffer.from(report).toString("base64"), content_type: "text/markdown", conversation_id: cid, datapack_id, agent_id });
 fs.writeFileSync("review-report.md", report + "\n");
 console.log(report);
