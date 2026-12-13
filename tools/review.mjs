@@ -40,7 +40,7 @@ const kb = (ctx.results?.knowledge_base || []).map((k, i) => ({ id: `kb${i + 1}`
 
 // 3. Let Claude judge the diff against exactly that context
 const prompt = `You are the team's code review agent. Judge the diff ONLY against the team memory below.
-Report a finding only when the diff breaks a memory item, and cite its id. Do not invent new rules.
+Report a finding only when the diff breaks a memory item, and cite its id. Do not invent new rules. Write in English.
 Reply with JSON only: {"findings":[{"source":"<memory id>","file":"...","problem":"...","fix":"..."}],"summary":"<one sentence>"}
 
 TEAM MEMORY (from Meko):
