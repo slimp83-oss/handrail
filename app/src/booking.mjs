@@ -21,15 +21,22 @@ export function createBooking(store, { patient, day, slot, priceWon }) {
 
 // Cancellation policy: on the appointment day or the day before, the fee is 50% of the price.
 // Two or more days ahead is free.
-export function cancelBooking(store, id, today) {
+export function quoteRefund(store, id, today) {
   const parsed = parseDay(today);
   if (!parsed.ok) return parsed;
   const b = store.bookings.get(id);
   if (!b) return { ok: false, error: "not_found" };
   if (b.status !== "booked") return { ok: false, error: "already_cancelled" };
   const feeWon = daysBetween(today, b.day) <= 1 ? applyPercent(b.priceWon, 50) : 0;
+  return { ok: true, value: { feeWon, refundWon: b.priceWon - feeWon } };
+}
+
+export function cancelBooking(store, id, today) {
+  const quote = quoteRefund(store, id, today);
+  if (!quote.ok) return quote;
+  const b = store.bookings.get(id);
   b.status = "cancelled";
-  b.feeWon = feeWon;
+  b.feeWon = quote.value.feeWon;
   return { ok: true, value: b };
 }
 
