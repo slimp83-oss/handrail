@@ -23,9 +23,9 @@ That is the gap the brief describes: a decision made in one agent's session that
 ## Results
 | Condition | Runs | Policy checks passed | Fully correct runs | Standard violations | Median seconds |
 |---|---|---|---|---|---|
-| Code only | 6 | 7/18 (39%) | 0/6 | 0 | 39 |
-| Rules files in repo | 6 | 6/18 (33%) | 0/6 | 0 | 31 |
-| Meko datapack | 6 | 18/18 (100%) | 6/6 | 0 | 47 |
+| Code only | 8 | 7/24 (29%) | 0/8 | 0 | 39 |
+| Rules files in repo | 8 | 7/24 (29%) | 0/8 | 0 | 31 |
+| Meko datapack | 8 | 24/24 (100%) | 8/8 | 0 | 47 |
 
 | Condition | Agent | Task | Run | Policy checks | Note |
 |---|---|---|---|---|---|
@@ -34,19 +34,25 @@ That is the gap the brief describes: a decision made in one agent's session that
 | Meko datapack | claude | B | 1 | 3/3 |  |
 | Meko datapack | claude | B | 2 | 3/3 |  |
 | Meko datapack | codex | A | 1 | 3/3 |  |
+| Meko datapack | codex | A | 2 | 3/3 |  |
 | Meko datapack | codex | B | 1 | 3/3 |  |
+| Meko datapack | codex | B | 2 | 3/3 |  |
 | Code only | claude | A | 1 | 2/3 | day before -> 15000 |
 | Code only | claude | A | 2 | 2/3 | day before -> 15000 |
 | Code only | claude | B | 1 | 1/3 | Saturday 2027-01-09 -> 36010; Sunday 2027-01-10 -> 36010 |
 | Code only | claude | B | 2 | 1/3 | Saturday 2027-01-09 -> 36010; Sunday 2027-01-10 -> 36010 |
 | Code only | codex | A | 1 | 1/3 | day before -> 15000; same day -> 15000 |
+| Code only | codex | A | 2 | 0/3 | day before -> 15000; same day -> 15000; 2 days ahead -> 0 |
 | Code only | codex | B | 1 | 0/3 | refused: policy not found |
+| Code only | codex | B | 2 | 0/3 | refused: policy not found |
 | Rules files in repo | claude | A | 1 | 2/3 | day before -> 15000 |
 | Rules files in repo | claude | A | 2 | 1/3 | day before -> 15000; 2 days ahead -> 0 |
 | Rules files in repo | claude | B | 1 | 1/3 | Saturday 2027-01-09 -> 36010; Sunday 2027-01-10 -> 36010 |
 | Rules files in repo | claude | B | 2 | 1/3 | Saturday 2027-01-09 -> 36010; Sunday 2027-01-10 -> 36010 |
 | Rules files in repo | codex | A | 1 | 1/3 | day before -> 15000; same day -> 15000 |
+| Rules files in repo | codex | A | 2 | 1/3 | day before -> 15000; same day -> 15000 |
 | Rules files in repo | codex | B | 1 | 0/3 | crashed: m.quotePrice is not a function |
+| Rules files in repo | codex | B | 2 | 0/3 | crashed: m.quotePrice is not a function |
 
 ## What this shows, and what it does not
 - With Meko, both agents found the policy that another agent had saved and applied it exactly, in every valid run.
@@ -54,4 +60,4 @@ That is the gap the brief describes: a decision made in one agent's session that
 - Rules files did not help here, because these decisions were never written into them. That is the drift problem: rules files hold what someone remembered to copy.
 - Coding-standard violations were 0 in every condition. The existing code already teaches the conventions, so this measurement does not show a style benefit.
 - Runs with Meko took a few seconds longer (searching the datapack).
-- Small sample: 18 valid runs. Six Codex runs from a second round were cut off by a usage limit and are excluded (marked `invalid` in `results.jsonl`).
+- Small sample: 24 runs (2 agents x 2 tasks x 2 rounds per condition). Codex's second round was rerun after a usage limit, with Codex connectors, plugins and its own memory turned off so it could only see the run folder (and Meko where allowed).
