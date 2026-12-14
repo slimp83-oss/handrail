@@ -59,5 +59,5 @@ That is the gap the brief describes: a decision made in one agent's session that
 - Without it, agents either guessed (a 50% fee only on the same day, or no weekend surcharge) or, in two Codex runs, honestly refused because the policy was nowhere to be found.
 - Rules files did not help here, because these decisions were never written into them. That is the drift problem: rules files hold what someone remembered to copy.
 - Coding-standard violations were 0 in every condition. The existing code already teaches the conventions, so this measurement does not show a style benefit.
-- Runs with Meko took a few seconds longer (searching the datapack).
+- Runs with Meko took longer: median 47 s vs 31 s (rules files) and 38.5 s (code only), for searching the datapack.
 - Small sample: 24 runs (2 agents x 2 tasks x 2 rounds per condition). Codex's second round was rerun after a usage limit, with Codex connectors, plugins and its own memory turned off so it could only see the run folder (and Meko where allowed).
