@@ -23,7 +23,7 @@ That is the gap the brief describes: a decision made in one agent's session that
 ## Results
 | Condition | Runs | Policy checks passed | Fully correct runs | Standard violations | Median seconds |
 |---|---|---|---|---|---|
-| Code only | 8 | 7/24 (29%) | 0/8 | 0 | 39 |
+| Code only | 8 | 7/24 (29%) | 0/8 | 0 | 38.5 |
 | Rules files in repo | 8 | 7/24 (29%) | 0/8 | 0 | 31 |
 | Meko datapack | 8 | 24/24 (100%) | 8/8 | 0 | 47 |
 
