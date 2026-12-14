@@ -56,7 +56,7 @@ That is the gap the brief describes: a decision made in one agent's session that
 
 ## What this shows, and what it does not
 - With Meko, both agents found the policy that another agent had saved and applied it exactly, in every valid run.
-- Without it, agents either guessed (a 50% fee only on the same day, or no weekend surcharge) or, in one Codex run, honestly refused because the policy was nowhere to be found.
+- Without it, agents either guessed (a 50% fee only on the same day, or no weekend surcharge) or, in two Codex runs, honestly refused because the policy was nowhere to be found.
 - Rules files did not help here, because these decisions were never written into them. That is the drift problem: rules files hold what someone remembered to copy.
 - Coding-standard violations were 0 in every condition. The existing code already teaches the conventions, so this measurement does not show a style benefit.
 - Runs with Meko took a few seconds longer (searching the datapack).
