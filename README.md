@@ -2,8 +2,8 @@
 
 **One memory for every coding agent on the team.**
 
-Claude Code and Codex work on the same repo, but each session starts from zero.
-A decision made with one agent on Monday ("late cancellations cost 50%") never reaches the other agent on Tuesday.
+Claude Code and Codex work on the same repo, but a new session can start without the team's earlier decisions.
+A decision made in one agent's session ("late cancellations cost 50%") may never reach the next session, especially when it is a different agent.
 Rules files (`CLAUDE.md`, `AGENTS.md`) only hold what someone remembered to copy into them, and they drift apart.
 
 Handrail puts the team's standards, decisions and review lessons in one Meko datapack.
@@ -20,7 +20,7 @@ Each run starts from a fresh copy of the app in a folder outside this repo. Hidd
 | Rules files in repo | 7/24 (29%) | 0/8 | 0 |
 | **Meko datapack (Handrail)** | **24/24 (100%)** | **8/8** | 0 |
 
-Without shared memory, agents guessed the policy or refused because they could not find it.
+Without shared memory, agents guessed the policy, refused because they could not find it, or did not produce the required function.
 With Handrail, both agents found the decision another agent had saved and applied it exactly.
 Method, limits and every run: [`measure/RESULTS.md`](measure/RESULTS.md).
 
@@ -36,7 +36,7 @@ Method, limits and every run: [`measure/RESULTS.md`](measure/RESULTS.md).
 1. **Seed** (`tools/seed.mjs`): uploads `standards/` (style guide and four ADRs) as knowledge documents and saves each rule as a team memory.
 2. **Read before coding**: `AGENTS.md` and `CLAUDE.md` hold no rules. They only tell the agent to call `conversation_create`, then `context_search` the datapack, and follow what comes back.
 3. **Write decisions back**: when the person decides something new in a session, the agent saves it with `memory_add`. The next agent, of either brand, finds it.
-4. **Review** (`tools/review.mjs`): collects the diff, pulls the matching standards, decisions and lessons from Meko, and asks a reviewer model to judge the change against that memory only, citing memory ids. It also runs a mechanical checker and records its reasoning, token usage and report back to Meko. `--learn "text"` saves a review lesson that every agent will see from then on.
+4. **Review** (`tools/review.mjs`): collects the diff, pulls the matching standards, decisions and lessons from Meko, and asks a reviewer model to judge the change against that memory only, citing memory ids. It also runs a mechanical checker and records its reasoning, token usage and report back to Meko. `--learn "text"` saves a review lesson that every agent can find from then on. In the demo video, a lesson saved this way was found and followed by a fresh Codex session that was never told about it (adding `rescheduleBooking`: 11 tests pass, 0 violations).
 
 ### Meko tools used
 
@@ -76,5 +76,6 @@ Reproduce the measurement: `measure/run.sh <none|rules|meko> <claude|codex> <A|B
 ## Limits
 
 - Small sample (24 runs). Coding-standard violations were 0 in every condition, because the existing code already shows the conventions, so this measurement shows no style benefit.
-- Runs with Meko take a few seconds longer (searching the datapack).
+- Runs with Meko took longer: median 47 s, vs 31 s with rules files and 38.5 s with code only.
+- In the rules-files condition the two policies had been stated in chat but not copied into the files. That copying gap is what was measured; rules files that already contain a policy were not compared.
 - The review agent uses Claude Code as its model; any model that returns JSON would do.
